@@ -1,3 +1,4 @@
+import axios from "axios";
 import { useState } from "react";
 import "./../index.css";
 
@@ -6,27 +7,33 @@ function Login({ setPage, setUser }) {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
 
-  const handleLogin = () => {
+  const handleLogin = async () => {
 
-    const savedUser = JSON.parse(localStorage.getItem("taskflow-user"));
+  try {
 
-    if (
-      savedUser &&
-      savedUser.email === email &&
-      savedUser.password === password
-    ) {
+    const res = await axios.post(
+      "https://taskflow-backend-s39w.onrender.com/api/auth/login",
+      {
+        email,
+        password,
+      }
+    );
 
-      setUser(savedUser);
+    setUser(res.data.user);
 
-      alert("Login Success 🚀");
+    localStorage.setItem(
+      "taskflow-user",
+      JSON.stringify(res.data.user)
+    );
 
-    } else {
+    alert("Login Success 🚀");
 
-      alert("Invalid Credentials ❌");
+  } catch (error) {
 
-    }
-  };
+    alert("Invalid Credentials ❌");
 
+  }
+};
   return (
 
     <div className="auth-page">

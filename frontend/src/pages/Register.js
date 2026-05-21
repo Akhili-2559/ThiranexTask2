@@ -1,3 +1,4 @@
+import axios from "axios";
 import { useState } from "react";
 import "./../index.css";
 
@@ -7,31 +8,29 @@ function Register({ setPage }) {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
 
-  const handleRegister = () => {
+  const handleRegister = async () => {
 
-    if (!name || !email || !password) {
+  try {
 
-      alert("Please fill all fields ❌");
-      return;
-
-    }
-
-    const user = {
-      name,
-      email,
-      password,
-    };
-
-    localStorage.setItem(
-      "taskflow-user",
-      JSON.stringify(user)
+    await axios.post(
+      "https://taskflow-backend-s39w.onrender.com/api/auth/register",
+      {
+        name,
+        email,
+        password,
+      }
     );
 
-    alert("Registration Success 🎉");
+    alert("Registration Success 🚀");
 
     setPage("login");
-  };
 
+  } catch (error) {
+
+    alert("Registration Failed ❌");
+
+  }
+};
   return (
 
     <div className="auth-page">
